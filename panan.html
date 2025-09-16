@@ -1,0 +1,1725 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BETMAX99 - ระบบเดิมพันออนไลน์</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #ffd700;
+            --secondary-color: #1a1a1a;
+            --accent-color: #c90a0a;
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+            --success-color: #28a745;
+            --info-color: #17a2b8;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(to bottom, #000000, #1a1a1a);
+            color: #fff;
+            min-height: 100vh;
+        }
+        
+        .header {
+            background-color: rgba(0, 0, 0, 0.8);
+            padding: 15px 0;
+            border-bottom: 2px solid var(--primary-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo h1 {
+            color: var(--primary-color);
+            font-size: 24px;
+            margin-left: 10px;
+        }
+        
+        .logo-icon {
+            font-size: 32px;
+            color: var(--primary-color);
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 215, 0, 0.1);
+            padding: 8px 15px;
+            border-radius: 20px;
+            border: 1px solid var(--primary-color);
+            cursor: pointer;
+        }
+        
+        .user-info i {
+            margin-right: 8px;
+            color: var(--primary-color);
+        }
+        
+        .main-content {
+            padding: 20px 0;
+        }
+        
+        .welcome-banner {
+            background: linear-gradient(to right, #c90a0a, #8b0000);
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .welcome-banner h2 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+        
+        .welcome-banner p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        .credit-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+        
+        .credit-balance {
+            background: linear-gradient(135deg, #1a1a1a 0%, #000000 100%);
+            border: 2px solid var(--primary-color);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            flex: 1;
+            min-width: 250px;
+            margin: 0 10px 15px;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.2);
+        }
+        
+        .credit-balance h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        
+        .credit-amount {
+            font-size: 32px;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin: 10px 0;
+        }
+        
+        .credit-actions {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .btn {
+            padding: 8px 15px;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            transition: all 0.3s;
+        }
+        
+        .btn i {
+            margin-right: 5px;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: #000;
+        }
+        
+        .btn-primary:hover {
+            background-color: #e6c600;
+        }
+        
+        .btn-success {
+            background-color: var(--success-color);
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background-color: #218838;
+        }
+        
+        .btn-danger {
+            background-color: var(--accent-color);
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background-color: #a30808;
+        }
+        
+        .btn-secondary {
+            background-color: #6c757d;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #5a6268;
+        }
+        
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .action-card {
+            background: rgba(26, 26, 26, 0.8);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid #333;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .action-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.2);
+            border-color: var(--primary-color);
+        }
+        
+        .action-icon {
+            font-size: 36px;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .action-card h3 {
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+        
+        .action-card p {
+            font-size: 14px;
+            opacity: 0.8;
+            margin-bottom: 15px;
+        }
+        
+        .games-section {
+            margin-bottom: 25px;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .section-title {
+            color: var(--primary-color);
+            font-size: 22px;
+        }
+        
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+        }
+        
+        .game-item {
+            background: #1a1a1a;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s;
+            border: 1px solid #333;
+            cursor: pointer;
+        }
+        
+        .game-item:hover {
+            transform: scale(1.05);
+            border-color: var(--primary-color);
+        }
+        
+        .game-image {
+            height: 120px;
+            background-color: #2a2a2a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .game-image i {
+            font-size: 40px;
+            color: var(--primary-color);
+        }
+        
+        .game-title {
+            padding: 10px;
+            text-align: center;
+            font-size: 14px;
+        }
+        
+        .promotion-section {
+            background: linear-gradient(to right, #1a1a1a, #2a2a2a);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 25px;
+            border: 1px solid var(--primary-color);
+        }
+        
+        .promotion-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .promotion-card {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 8px;
+            padding: 15px;
+            border: 1px solid #333;
+        }
+        
+        .promotion-card h4 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .promotion-card p {
+            font-size: 14px;
+            opacity: 0.8;
+            margin-bottom: 10px;
+        }
+        
+        .footer {
+            background-color: rgba(0, 0, 0, 0.9);
+            padding: 20px 0;
+            border-top: 1px solid #333;
+            margin-top: 30px;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 20px;
+        }
+        
+        .footer-section h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 8px;
+        }
+        
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary-color);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+            margin-top: 20px;
+            color: #ccc;
+            font-size: 14px;
+        }
+        
+        .chat-button {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background-color: var(--primary-color);
+            color: #000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+            z-index: 100;
+            transition: transform 0.3s;
+        }
+        
+        .chat-button:hover {
+            transform: scale(1.1);
+        }
+        
+        /* Popup Styles */
+        .popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .popup-content {
+            background: linear-gradient(135deg, #1a1a1a 0%, #000000 100%);
+            border: 2px solid var(--primary-color);
+            border-radius: 10px;
+            padding: 20px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+        
+        .popup-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 10px;
+            position: relative;
+        }
+        
+        .popup-header h2 {
+            color: var(--primary-color);
+        }
+        
+        .close-popup {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 24px;
+            cursor: pointer;
+            position: absolute;
+            top: 0;
+            right: 0;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--primary-color);
+        }
+        
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #333;
+            background-color: #2a2a2a;
+            color: #fff;
+        }
+        
+        .popup-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .transaction-history {
+            margin-top: 15px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .transaction-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px;
+            border-bottom: 1px solid #333;
+        }
+        
+        .transaction-item:last-child {
+            border-bottom: none;
+        }
+        
+        .transaction-status {
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-size: 12px;
+        }
+        
+        .status-pending {
+            background-color: #ffc107;
+            color: #000;
+        }
+        
+        .status-completed {
+            background-color: #28a745;
+            color: #fff;
+        }
+        
+        .status-rejected {
+            background-color: #dc3545;
+            color: #fff;
+        }
+        
+        /* Chat Container Styles */
+        .chat-container {
+            display: none;
+            position: fixed;
+            bottom: 90px;
+            right: 20px;
+            width: 350px;
+            height: 450px;
+            background: linear-gradient(135deg, #1a1a1a 0%, #000000 100%);
+            border: 2px solid var(--primary-color);
+            border-radius: 10px;
+            z-index: 100;
+            flex-direction: column;
+        }
+        
+        .chat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background-color: rgba(0, 0, 0, 0.5);
+            border-bottom: 1px solid #333;
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+        }
+        
+        .chat-header h3 {
+            color: var(--primary-color);
+            margin: 0;
+        }
+        
+        .chat-messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+        }
+        
+        .message {
+            margin-bottom: 15px;
+            padding: 10px;
+            border-radius: 5px;
+            max-width: 80%;
+        }
+        
+        .message.admin {
+            background-color: rgba(255, 215, 0, 0.2);
+            align-self: flex-start;
+            text-align: left;
+        }
+        
+        .message.user {
+            background-color: rgba(0, 123, 255, 0.2);
+            align-self: flex-end;
+            margin-left: auto;
+            text-align: right;
+        }
+        
+        .chat-input {
+            display: flex;
+            padding: 10px;
+            border-top: 1px solid #333;
+        }
+        
+        .chat-input input {
+            flex: 1;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #333;
+            background-color: #2a2a2a;
+            color: #fff;
+            margin-right: 10px;
+        }
+        
+        /* User Menu Styles */
+        .user-menu {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .user-menu-btn {
+            padding: 12px;
+            background-color: #2a2a2a;
+            border: 1px solid #444;
+            border-radius: 5px;
+            color: #fff;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+        }
+        
+        .user-menu-btn i {
+            margin-right: 10px;
+            color: var(--primary-color);
+        }
+        
+        .user-menu-btn:hover {
+            background-color: #333;
+            border-color: var(--primary-color);
+        }
+        
+        /* Deposit/Withdraw Styles */
+        .bank-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .bank-card {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 8px;
+            padding: 15px;
+            border: 1px solid #333;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .bank-card:hover, .bank-card.selected {
+            border-color: var(--primary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.2);
+        }
+        
+        .bank-card h4 {
+            color: var(--primary-color;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        
+        .bank-info {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        
+        .bank-account {
+            font-size: 16px;
+            font-weight: bold;
+            margin: 5px 0;
+        }
+        
+        .bank-name {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+        
+        .copy-btn {
+            background-color: var(--primary-color);
+            color: #000;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 3px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+            transition: background-color 0.3s;
+        }
+        
+        .copy-btn:hover {
+            background-color: #e6c600;
+        }
+        
+        .amount-input {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .amount-input span {
+            background-color: #333;
+            padding: 10px;
+            border-top-left-radius: 5px;
+            border-bottom-left-radius: 5px;
+        }
+        
+        .amount-input input {
+            flex: 1;
+            padding: 10px;
+            border-top-right-radius: 5px;
+            border-bottom-right-radius: 5px;
+            border: 1px solid #333;
+            background-color: #2a2a2a;
+            color: #fff;
+        }
+        
+        .quick-amounts {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .amount-btn {
+            padding: 8px 15px;
+            background-color: #333;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .amount-btn:hover {
+            background-color: #444;
+        }
+        
+        .amount-btn.active {
+            background-color: var(--primary-color);
+            color: #000;
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            border-radius: 8px;
+            background: var(--secondary-color);
+            border-left: 4px solid var(--primary-color);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transform: translateX(150%);
+            transition: transform 0.3s;
+            z-index: 2000;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        .notification.success {
+            border-left-color: var(--success-color);
+        }
+        
+        .notification.error {
+            border-left-color: var(--accent-color);
+        }
+        
+        @media (max-width: 768px) {
+            .credit-section {
+                flex-direction: column;
+            }
+            
+            .credit-balance {
+                margin-bottom: 15px;
+            }
+            
+            .quick-actions {
+                grid-template-columns: 1fr;
+            }
+            
+            .games-grid {
+                grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            }
+            
+            .footer-content {
+                flex-direction: column;
+            }
+            
+            .chat-container {
+                width: 300px;
+                height: 400px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-crown logo-icon"></i>
+                    <h1>BETMAX99</h1>
+                </div>
+                <div class="user-info" onclick="openPopup('userMenuPopup')">
+                    <i class="fas fa-user"></i>
+                    <span id="usernameDisplay">ผู้ใช้: กำลังโหลด...</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container main-content">
+        <!-- Welcome Banner -->
+        <div class="welcome-banner">
+            <h2>ยินดีต้อนรับสู่ BETMAX99</h2>
+            <p>เว็บไซต์เดิมพันออนไลน์ที่ทันสมัยและปลอดภัย</p>
+        </div>
+
+        <!-- Credit Section -->
+        <div class="credit-section">
+            <div class="credit-balance">
+                <h3>ยอดเครดิตคงเหลือ</h3>
+                <div class="credit-amount" id="creditAmount">฿ 0.00</div>
+                <div class="credit-actions">
+                    <button class="btn btn-primary" onclick="openPopup('depositPopup')">
+                        <i class="fas fa-plus-circle"></i> เติมเงิน
+                    </button>
+                    <button class="btn btn-danger" onclick="openPopup('withdrawPopup')">
+                        <i class="fas fa-minus-circle"></i> ถอนเงิน
+                    </button>
+                </div>
+            </div>
+            
+            <div class="credit-balance">
+                <h3>โบนัสที่มี</h3>
+                <div class="credit-amount">฿ 0.00</div>
+                <div class="credit-actions">
+                    <button class="btn btn-success" onclick="openPopup('bonusPopup')">
+                        <i class="fas fa-gift"></i> รับโบนัส
+                    </button>
+                    <button class="btn btn-secondary" onclick="openPopup('historyPopup')">
+                        <i class="fas fa-history"></i> ประวัติ
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="quick-actions">
+            <div class="action-card">
+                <div class="action-icon">
+                    <i class="fas fa-wallet"></i>
+                </div>
+                <h3>ฝากเงิน</h3>
+                <p>เติมเงินเข้าบัญชีของคุณอย่างรวดเร็วและปลอดภัย</p>
+                <button class="btn btn-primary" onclick="openPopup('depositPopup')">ฝากเลย</button>
+            </div>
+            
+            <div class="action-card">
+                <div class="action-icon">
+                    <i class="fas fa-money-bill-wave"></i>
+                </div>
+                <h3>ถอนเงิน</h3>
+                <p>ถอนเงินได้ตลอด 24 ชั่วโมง รองรับทุกธนาคาร</p>
+                <button class="btn btn-danger" onclick="openPopup('withdrawPopup')">ถอนเลย</button>
+            </div>
+            
+            <div class="action-card">
+                <div class="action-icon">
+                    <i class="fas fa-gamepad"></i>
+                </div>
+                <h3>เล่นเกม</h3>
+                <p>เลือกจากเกมส์มากมายที่มีให้เล่นกว่า 500 เกมส์</p>
+                <button class="btn btn-success" onclick="alert('กำลังไปยังหน้าเกมส์...')">เล่นเกม</button>
+            </div>
+            
+            <div class="action-card">
+                <div class="action-icon">
+                    <i class="fas fa-gift"></i>
+                </div>
+                <h3>โปรโมชั่น</h3>
+                <p>โปรโมชั่นพิเศษสำหรับสมาชิกใหม่และสมาชิกปัจจุบัน</p>
+                <button class="btn btn-secondary" onclick="alert('กำลังไปยังหน้าโปรโมชั่น...')">ดูโปรโมชั่น</button>
+            </div>
+        </div>
+
+        <!-- Games Section -->
+        <div class="games-section">
+            <div class="section-header">
+                <h2 class="section-title">เกมยอดนิยม</h2>
+            </div>
+            <div class="games-grid">
+                <div class="game-item" onclick="alert('กำลังเริ่มเกมสล็อต...')">
+                    <div class="game-image">
+                        <i class="fas fa-dice"></i>
+                    </div>
+                    <div class="game-title">สล็อตแมชชีน</div>
+                </div>
+                <div class="game-item" onclick="alert('กำลังเริ่มเกмบาคาร่า...')">
+                    <div class="game-image">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <div class="game-title">บาคาร่า</div>
+                </div>
+                <div class="game-item" onclick="alert('กำลังเริ่มเกมโป๊กเกอร์...')">
+                    <div class="game-image">
+                        <i class="fas fa-spade"></i>
+                    </div>
+                    <div class="game-title">โป๊กเกอร์</div>
+                </div>
+                <div class="game-item" onclick="alert('กำลังเริ่มเกมรูเล็ต...')">
+                    <div class="game-image">
+                        <i class="fas fa-club"></i>
+                    </div>
+                    <div class="game-title">รูเล็ต</div>
+                </div>
+                <div class="game-item" onclick="alert('กำลังเริ่มเกมแบล็คแจ็ค...')">
+                    <div class="game-image">
+                        <i class="fas fa-diamond"></i>
+                    </div>
+                    <div class="game-title">แบล็คแจ็ค</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Promotion Section -->
+        <div class="promotion-section">
+            <div class="section-header">
+                <h2 class="section-title">โปรโมชั่นร้อน</h2>
+            </div>
+            <div class="promotion-cards">
+                <div class="promotion-card">
+                    <h4>สมาชิกใหม่ รับโบนัส 100%</h4>
+                    <p>ฝากครั้งแรก รับโบนัสทันที 100% สูงสุด 1,000 บาท</p>
+                    <button class="btn btn-primary" onclick="alert('รับโปรโมชั่นสมาชิกใหม่เรียบร้อยแล้ว')">รับเลย</button>
+                </div>
+                <div class="promotion-card">
+                    <h4>ฝากเงินไม่มีขั้นต่ำ</h4>
+                    <p>ฝากเงินวันนี้ ไม่มีขั้นต่ำ รับเครดิตเพิ่มทันที 10%</p>
+                    <button class="btn btn-primary" onclick="alert('รับโปรโมชั่นฝากเงินไม่มีขั้นต่ำเรียบร้อยแล้ว')">รับเลย</button>
+                </div>
+                <div class="promotion-card">
+                    <h4>คืนคอมมิชชั่น 0.7% ทุกยอดเสีย</h4>
+                    <p>ได้รับคืนคอมมิชชั่น 0.7% ทุกยอดเสีย สูงสุด 10,000 บาท/วัน</p>
+                    <button class="btn btn-primary" onclick="alert('รับโปรโมชั่นคืนคอมมิชชั่นเรียบร้อยแล้ว')">รับเลย</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>เกี่ยวกับเรา</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" onclick="alert('กำลังไปยังหน้าเกี่ยวกับเรา...')">เกี่ยวกับ BETMAX99</a></li>
+                        <li><a href="#" onclick="alert('กำลังไปยังหน้าข้อกำหนดและเงื่อนไข...')">ข้อกำหนดและเงื่อนไข</a></li>
+                        <li><a href="#" onclick="alert('กำลังไปยังหน้านโยบายความเป็นส่วนตัว...')">นโยบายความเป็นส่วนตัว</a></li>
+                        <li><a href="#" onclick="alert('กำลังไปยังหน้าการเล่นอย่างรับผิดชอบ...')">การเล่นอย่างรับผิดชอบ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>บริการลูกค้า</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" onclick="openChat()">แชทช่วยเหลือ</a></li>
+                        <li><a href="#" onclick="alert('กำลังไปยังหน้าคำถามที่พบบ่อย...')">คำถามที่พบบ่อย</a></li>
+                        <li><a href="#" onclick="alert('กำลังไปยังหน้าติดต่อเรา...')">ติดต่อเรา</a></li>
+                        <li><a href="#" onclick="alert('กำลังไปยังหน้าส่งคำติชม...')">ส่งคำติชม</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>ช่องทางการติดต่อ</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" onclick="alert('เพิ่ม Line: @BETMAX99')">Line: @BETMAX99</a></li>
+                        <li><a href="#" onclick="alert('กำลังไปยัง Facebook: BETMAX99')">Facebook: BETMAX99</a></li>
+                        <li><a href="#" onclick="alert('กำลังไปยัง Telegram: @BETMAX99')">Telegram: @BETMAX99</a></li>
+                        <li><a href="#" onclick="alert('ส่งอีเมลถึง: support@betmax99.com')">Email: support@betmax99.com</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 BETMAX99. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Chat Button -->
+    <div class="chat-button" onclick="toggleChat()">
+        <i class="fas fa-comments"></i>
+    </div>
+
+    <!-- Chat Container -->
+    <div class="chat-container" id="chatContainer">
+        <div class="chat-header">
+            <h3>แชทช่วยเหลือ</h3>
+            <button class="close-popup" onclick="toggleChat()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <div class="message admin">
+                <p>สวัสดีค่ะ มีอะไรให้ช่วยเหลือไหมคะ?</p>
+            </div>
+        </div>
+        <div class="chat-input">
+            <input type="text" id="chatInput" placeholder="พิมพ์ข้อความที่นี่..." onkeypress="handleChatKeypress(event)">
+            <button class="btn btn-primary" onclick="sendMessage()">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- User Menu Popup -->
+    <div class="popup" id="userMenuPopup">
+        <div class="popup-content">
+            <div class="popup-header">
+                <h2>เมนูผู้ใช้</h2>
+                <button class="close-popup" onclick="closePopup('userMenuPopup')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="user-menu">
+                <button class="user-menu-btn" onclick="openPopup('profilePopup')">
+                    <i class="fas fa-user"></i> โปรไฟล์
+                </button>
+                <button class="user-menu-btn" onclick="openPopup('historyPopup')">
+                    <i class="fas fa-history"></i> ประวัติการเล่น
+                </button>
+                <button class="user-menu-btn" onclick="openPopup('transactionPopup')">
+                    <i class="fas fa-exchange-alt"></i> ธุรกรรม
+                </button>
+                <button class="user-menu-btn" onclick="openPopup('settingsPopup')">
+                    <i class="fas fa-cog"></i> การตั้งค่า
+                </button>
+                <button class="user-menu-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> ออกจากระบบ
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Popup -->
+    <div class="popup" id="profilePopup">
+        <div class="popup-content">
+            <div class="popup-header">
+                <h2>ข้อมูลโปรไฟล์</h2>
+                <button class="close-popup" onclick="closePopup('profilePopup')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="form-group">
+                <label for="profileUsername">ชื่อผู้ใช้</label>
+                <input type="text" id="profileUsername" readonly>
+            </div>
+            <div class="form-group">
+                <label for="profileFullName">ชื่อ-สกุล</label>
+                <input type="text" id="profileFullName" readonly>
+            </div>
+            <div class="form-group">
+                <label for="profilePhone">เบอร์โทร</label>
+                <input type="text" id="profilePhone" readonly>
+            </div>
+            <div class="form-group">
+                <label for="profileBank">ธนาคาร</label>
+                <input type="text" id="profileBank" readonly>
+            </div>
+            <div class="form-group">
+                <label for="profileBankAccount">เลขที่บัญชี</label>
+                <input type="text" id="profileBankAccount" readonly>
+            </div>
+            <div class="popup-actions">
+                <button class="btn btn-secondary" onclick="closePopup('profilePopup')">ปิด</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Deposit Popup -->
+    <div class="popup" id="depositPopup">
+        <div class="popup-content">
+            <div class="popup-header">
+                <h2>เติมเงิน</h2>
+                <button class="close-popup" onclick="closePopup('depositPopup')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div>
+                <h3>เลือกธนาคาร</h3>
+                <div class="bank-cards" id="depositBankList">
+                    <!-- Banks will be loaded here -->
+                </div>
+                
+                <div class="deposit-form">
+                    <h3>กรอกข้อมูลการเติมเงิน</h3>
+                    <div class="form-group">
+                        <label for="depositAmount">จำนวนเงิน</label>
+                        <div class="amount-input">
+                            <span>฿</span>
+                            <input type="number" id="depositAmount" placeholder="ระบุจำนวนเงิน" min="100">
+                        </div>
+                    </div>
+                    
+                    <div class="quick-amounts">
+                        <button class="amount-btn" onclick="setAmount(100)">100</button>
+                        <button class="amount-btn" onclick="setAmount(500)">500</button>
+                        <button class="amount-btn" onclick="setAmount(1000)">1,000</button>
+                        <button class="amount-btn" onclick="setAmount(5000)">5,000</button>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="depositTime">วันที่และเวลาที่โอน</label>
+                        <input type="datetime-local" id="depositTime">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="depositSlip">อัปโหลดสลิปการโอน</label>
+                        <input type="file" id="depositSlip" accept="image/*">
+                    </div>
+                    
+                    <div class="popup-actions">
+                        <button class="btn btn-secondary" onclick="closePopup('depositPopup')">ยกเลิก</button>
+                        <button class="btn btn-primary" onclick="submitDeposit()">ส่งคำขอ</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Withdraw Popup -->
+    <div class="popup" id="withdrawPopup">
+        <div class="popup-content">
+            <div class="popup-header">
+                <h2>ถอนเงิน</h2>
+                <button class="close-popup" onclick="closePopup('withdrawPopup')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="form-group">
+                <label for="withdrawAmount">จำนวนเงิน</label>
+                <div class="amount-input">
+                    <span>฿</span>
+                    <input type="number" id="withdrawAmount" placeholder="ระบุจำนวนเงิน" min="100">
+                </div>
+            </div>
+            
+            <div class="quick-amounts">
+                <button class="amount-btn" onclick="setWithdrawAmount(500)">500</button>
+                <button class="amount-btn" onclick="setWithdrawAmount(1000)">1,000</button>
+                <button class="amount-btn" onclick="setWithdrawAmount(5000)">5,000</button>
+                <button class="amount-btn" onclick="setWithdrawAmount(10000)">10,000</button>
+            </div>
+            
+            <div class="form-group">
+                <label for="withdrawBank">เลือกบัญชีธนาคาร</label>
+                <select id="withdrawBank">
+                    <option value="">-- เลือกบัญชีธนาคาร --</option>
+                </select>
+            </div>
+            
+            <div class="popup-actions">
+                <button class="btn btn-secondary" onclick="closePopup('withdrawPopup')">ยกเลิก</button>
+                <button class="btn btn-primary" onclick="submitWithdrawal()">ถอนเงิน</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Transaction History Popup -->
+    <div class="popup" id="historyPopup">
+        <div class="popup-content">
+            <div class="popup-header">
+                <h2>ประวัติการทำรายการ</h2>
+                <button class="close-popup" onclick="closePopup('historyPopup')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="transaction-history" id="transactionHistory">
+                <!-- Transactions will be loaded here -->
+            </div>
+            
+            <div class="popup-actions">
+                <button class="btn btn-secondary" onclick="closePopup('historyPopup')">ปิด</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bonus Popup -->
+    <div class="popup" id="bonusPopup">
+        <div class="popup-content">
+            <div class="popup-header">
+                <h2>รับโบนัส</h2>
+                <button class="close-popup" onclick="closePopup('bonusPopup')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="form-group">
+                <label for="bonusCode">รหัสโบนัส</label>
+                <input type="text" id="bonusCode" placeholder="ใส่รหัสโบนัส">
+            </div>
+            <div class="popup-actions">
+                <button class="btn btn-secondary" onclick="closePopup('bonusPopup')">ยกเลิก</button>
+                <button class="btn btn-primary" onclick="redeemBonus()">รับโบนัส</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ตัวแปร global
+        let currentUser = null;
+        let systemBanks = JSON.parse(localStorage.getItem('systemBanks')) || [];
+        let transactions = JSON.parse(localStorage.getItem('transactions')) || { deposits: [], withdrawals: [] };
+        let chatMessages = JSON.parse(localStorage.getItem('chatMessages')) || [];
+        let balanceCheckInterval = null;
+
+        // ฟังก์ชันเริ่มต้น
+        document.addEventListener('DOMContentLoaded', function() {
+            // ตรวจสอบการล็อกอิน
+            checkLogin();
+            
+            // โหลดข้อมูลผู้ใช้
+            loadUserData();
+            
+            // โหลดข้อมูลธนาคาร
+            loadBankData();
+            
+            // โหลดประวัติธุรกรรม
+            loadTransactionHistory();
+            
+            // โหลดข้อความแชท
+            loadChatMessages();
+            
+            // เริ่มการตรวจสอบยอดเงินอัตโนมัติ
+            startBalanceChecker();
+        });
+
+        // เริ่มการตรวจสอบยอดเงินอัตโนมัติ
+        function startBalanceChecker() {
+            // ตรวจสอบทุกๆ 3 วินาที
+            balanceCheckInterval = setInterval(() => {
+                checkBalanceUpdate();
+            }, 3000);
+        }
+
+        // ตรวจสอบการอัพเดทยอดเงิน
+        function checkBalanceUpdate() {
+            if (!currentUser || !currentUser.username) return;
+            
+            // ดึงข้อมูลผู้ใช้ล่าสุดจาก users array
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+            const userData = users.find(user => user.username === currentUser.username);
+            
+            if (!userData) return;
+            
+            // ตรวจสอบว่ายอดเงินเปลี่ยนแปลงหรือไม่
+            if (userData.balance !== currentUser.balance) {
+                // อัพเดทยอดเงิน
+                currentUser.balance = userData.balance;
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                
+                // อัพเดทการแสดงผล
+                document.getElementById('creditAmount').textContent = `฿ ${(currentUser.balance || 0).toLocaleString()}`;
+                
+                // แสดงการแจ้งเตือน
+                showNotification('ยอดเงินของคุณได้รับการอัพเดทแล้ว', 'success');
+            }
+        }
+
+        // ฟังก์ชันแสดงการแจ้งเตือน
+        function showNotification(message, type) {
+            // ลบการแจ้งเตือนเก่าหากมี
+            const oldNotification = document.querySelector('.notification');
+            if (oldNotification) {
+                oldNotification.remove();
+            }
+            
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i>
+                ${message}
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.classList.add('show');
+            }, 10);
+            
+            // ลบการแจ้งเตือนหลังจาก 3 วินาที
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => {
+                    notification.remove();
+                }, 300);
+            }, 3000);
+        }
+
+        // ตรวจสอบการล็อกอิน
+        function checkLogin() {
+            const userData = localStorage.getItem('currentUser');
+            if (!userData) {
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            currentUser = JSON.parse(userData);
+            document.getElementById('usernameDisplay').textContent = `ผู้ใช้: ${currentUser.username}`;
+        }
+
+        // โหลดข้อมูลผู้ใช้
+        function loadUserData() {
+            if (!currentUser) return;
+            
+            // ดึงข้อมูลล่าสุดจาก users array
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+            const userData = users.find(user => user.username === currentUser.username);
+            
+            if (userData) {
+                // อัพเดทข้อมูลผู้ใช้
+                currentUser.balance = userData.balance || 0;
+                currentUser.fullName = userData.fullName;
+                currentUser.phone = userData.phone;
+                currentUser.bank = userData.bank;
+                currentUser.bankAccount = userData.bankAccount;
+                
+                // บันทึกข้อมูลผู้ใช้ล่าสุด
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            }
+            
+            // อัพเดทข้อมูลในโปรไฟล์
+            document.getElementById('profileUsername').value = currentUser.username;
+            document.getElementById('profileFullName').value = currentUser.fullName || 'ไม่ระบุ';
+            document.getElementById('profilePhone').value = currentUser.phone || 'ไม่ระบุ';
+            document.getElementById('profileBank').value = currentUser.bank || 'ไม่ระบุ';
+            document.getElementById('profileBankAccount').value = currentUser.bankAccount || 'ไม่ระบุ';
+            
+            // อัพเดทเครดิต
+            document.getElementById('creditAmount').textContent = `฿ ${(currentUser.balance || 0).toLocaleString()}`;
+        }
+
+        // โหลดข้อมูลธนาคาร
+        function loadBankData() {
+            // โหลดบัญชีธนาคารสำหรับฝากเงิน
+            const depositBankList = document.getElementById('depositBankList');
+            depositBankList.innerHTML = '';
+            
+            if (systemBanks.length === 0) {
+                depositBankList.innerHTML = '<p>ไม่มีบัญชีธนาคารในระบบ</p>';
+            } else {
+                systemBanks.filter(bank => bank.type === 'deposit' || bank.type === 'both').forEach(bank => {
+                    const bankCard = document.createElement('div');
+                    bankCard.className = 'bank-card';
+                    bankCard.innerHTML = `
+                        <h4>${getBankName(bank.bankName)}</h4>
+                        <div class="bank-info">
+                            <div class="bank-account">${bank.accountNumber}</div>
+                            <div class="bank-name">ชื่อบัญชี: ${bank.accountName}</div>
+                        </div>
+                        <button class="copy-btn" onclick="copyAccount('${bank.accountNumber}')">คัดลอกเลขบัญชี</button>
+                    `;
+                    depositBankList.appendChild(bankCard);
+                });
+            }
+            
+            // โหลดบัญชีธนาคารสำหรับถอนเงิน
+            const withdrawBank = document.getElementById('withdrawBank');
+            withdrawBank.innerHTML = '<option value="">-- เลือกบัญชีธนาคาร --</option>';
+            
+            if (currentUser.bank && currentUser.bankAccount) {
+                const option = document.createElement('option');
+                option.value = 'user';
+                option.textContent = `${getBankName(currentUser.bank)} - ${currentUser.bankAccount}`;
+                withdrawBank.appendChild(option);
+            }
+        }
+
+        // แปลงรหัสธนาคารเป็นชื่อเต็ม
+        function getBankName(bankCode) {
+            const banks = {
+                'KBANK': 'กสิกรไทย',
+                'SCB': 'ไทยพาณิชย์',
+                'BBL': 'กรุงเทพ',
+                'BAY': 'กรุงศรี',
+                'KTB': 'กรุงไทย',
+                'TTB': 'ทีเอ็มบี',
+                'CIMB': 'ซีไอเอ็มบี',
+                'GSB': 'ออมสิน',
+                'BAAC': 'ธ.ก.ส.',
+                'KKP': 'เกียรตินาคิน',
+                'TCRB': 'ไทยเครดิต',
+                'UOB': 'ยูโอบี',
+                'LHB': 'แลนด์ แอนด์ เฮาส์',
+                'ICBC': 'ไอซีบีซี'
+            };
+            
+            return banks[bankCode] || bankCode;
+        }
+
+        // โหลดประวัติธุรกรรม
+        function loadTransactionHistory() {
+            const transactionHistory = document.getElementById('transactionHistory');
+            transactionHistory.innerHTML = '';
+            
+            // รวมธุรกรรมการฝากและถอน
+            const allTransactions = [
+                ...transactions.deposits.filter(t => t.username === currentUser.username),
+                ...transactions.withdrawals.filter(t => t.username === currentUser.username)
+            ];
+            
+            // เรียงลำดับตามวันที่
+            allTransactions.sort((a, b) => new Date(b.date) - new Date(a.date));
+            
+            if (allTransactions.length === 0) {
+                transactionHistory.innerHTML = '<p>ไม่มีประวัติการทำรายการ</p>';
+                return;
+            }
+            
+            allTransactions.forEach(transaction => {
+                const item = document.createElement('div');
+                item.className = 'transaction-item';
+                
+                let typeText = transaction.type === 'deposit' ? 'ฝากเงิน' : 'ถอนเงิน';
+                let amount = parseFloat(transaction.amount);
+                let amountText = transaction.type === 'deposit' ? `+ ${amount.toLocaleString()} ฿` : `- ${amount.toLocaleString()} ฿`;
+                
+                let statusClass = '';
+                let statusText = '';
+                
+                switch(transaction.status) {
+                    case 'pending':
+                        statusClass = 'status-pending';
+                        statusText = 'รออนุมัติ';
+                        break;
+                    case 'completed':
+                        statusClass = 'status-completed';
+                        statusText = 'สำเร็จ';
+                        break;
+                    case 'rejected':
+                        statusClass = 'status-rejected';
+                        statusText = 'ถูกปฏิเสธ';
+                        break;
+                }
+                
+                item.innerHTML = `
+                    <div>
+                        <div>${typeText}</div>
+                        <div>${new Date(transaction.date).toLocaleString('th-TH')}</div>
+                        ${transaction.note ? `<div>หมายเหตุ: ${transaction.note}</div>` : ''}
+                    </div>
+                    <div>
+                        <div>${amountText}</div>
+                        <div class="transaction-status ${statusClass}">${statusText}</div>
+                    </div>
+                `;
+                
+                transactionHistory.appendChild(item);
+            });
+        }
+
+        // โหลดข้อความแชท
+        function loadChatMessages() {
+            const chatMessagesContainer = document.getElementById('chatMessages');
+            chatMessagesContainer.innerHTML = '';
+            
+            // กรองข้อความสำหรับผู้ใช้ปัจจุบัน
+            const userChats = chatMessages.filter(msg => 
+                msg.user === currentUser.username || msg.admin
+            );
+            
+            if (userChats.length === 0) {
+                chatMessagesContainer.innerHTML = `
+                    <div class="message admin">
+                        <p>สวัสดีค่ะ มีอะไรให้ช่วยเหลือไหมคะ?</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            userChats.forEach(msg => {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = `message ${msg.admin ? 'admin' : 'user'}`;
+                messageDiv.innerHTML = `<p>${msg.text}</p>`;
+                chatMessagesContainer.appendChild(messageDiv);
+            });
+            
+            // Scroll ไปที่ล่างสุด
+            chatMessagesContainer.scrollTop = chatMessagesContainer.scrollHeight;
+        }
+
+        // เปิด Popup
+        function openPopup(id) {
+            document.getElementById(id).style.display = "flex";
+        }
+
+        // ปิด Popup
+        function closePopup(id) {
+            document.getElementById(id).style.display = "none";
+        }
+
+        // เปิดแชท
+        function openChat() {
+            toggleChat();
+        }
+
+        // เปิด/ปิดแชท
+        function toggleChat() {
+            const chatContainer = document.getElementById("chatContainer");
+            if (chatContainer.style.display === "flex") {
+                chatContainer.style.display = "none";
+            } else {
+                chatContainer.style.display = "flex";
+                // โฟกัสที่ช่อง入力ข้อความ
+                document.getElementById("chatInput").focus();
+            }
+        }
+
+        // ส่งข้อความแชท
+        function sendMessage() {
+            const input = document.getElementById("chatInput");
+            const message = input.value.trim();
+            
+            if (message !== "") {
+                const chatMessagesContainer = document.getElementById("chatMessages");
+                
+                // เพิ่มข้อความของผู้ใช้
+                const userMessage = {
+                    user: currentUser.username,
+                    text: message,
+                    timestamp: new Date().toISOString(),
+                    admin: false
+                };
+                
+                chatMessages.push(userMessage);
+                localStorage.setItem('chatMessages', JSON.stringify(chatMessages));
+                
+                const messageDiv = document.createElement("div");
+                messageDiv.className = "message user";
+                messageDiv.innerHTML = `<p>${message}</p>`;
+                chatMessagesContainer.appendChild(messageDiv);
+                
+                // ล้าง input
+                input.value = "";
+                
+                // Scroll ไปที่ล่างสุด
+                chatMessagesContainer.scrollTop = chatMessagesContainer.scrollHeight;
+                
+                // จำลองการตอบกลับจากแอดมินหลังจากดีเลย์
+                setTimeout(() => {
+                    const adminResponse = {
+                        admin: true,
+                        text: "ขอบคุณสำหรับข้อความค่ะ เราจะติดต่อกลับไปเร็วๆ นี้",
+                        timestamp: new Date().toISOString()
+                    };
+                    
+                    chatMessages.push(adminResponse);
+                    localStorage.setItem('chatMessages', JSON.stringify(chatMessages));
+                    
+                    const adminMessageDiv = document.createElement("div");
+                    adminMessageDiv.className = "message admin";
+                    adminMessageDiv.innerHTML = `<p>${adminResponse.text}</p>`;
+                    chatMessagesContainer.appendChild(adminMessageDiv);
+                    
+                    // Scroll ไปที่ล่างสุดอีกครั้ง
+                    chatMessagesContainer.scrollTop = chatMessagesContainer.scrollHeight;
+                }, 1000);
+            }
+        }
+
+        // ตั้งค่าจำนวนเงินฝาก
+        function setAmount(amount) {
+            document.getElementById("depositAmount").value = amount;
+        }
+
+        // ตั้งค่าจำนวนเงินถอน
+        function setWithdrawAmount(amount) {
+            document.getElementById("withdrawAmount").value = amount;
+        }
+
+        // คัดลอกเลขบัญชี
+        function copyAccount(accountNumber) {
+            navigator.clipboard.writeText(accountNumber).then(() => {
+                alert("คัดลอกเลขบัญชี " + accountNumber + " เรียบร้อยแล้ว");
+            }).catch(() => {
+                alert("ไม่สามารถคัดลอกได้ กรุณาลองอีกครั้ง");
+            });
+        }
+
+        // ส่งคำขอฝากเงิน
+        function submitDeposit() {
+            const amount = document.getElementById("depositAmount").value;
+            const depositTime = document.getElementById("depositTime").value;
+            const depositSlip = document.getElementById("depositSlip").value;
+            
+            if (!amount || amount <= 0) {
+                alert("กรุณาระบุจำนวนเงิน");
+                return;
+            }
+            
+            if (amount < 100) {
+                alert("จำนวนเงินต้องไม่ต่ำกว่า 100 บาท");
+                return;
+            }
+            
+            if (!depositTime) {
+                alert("กรุณาเลือกวันที่และเวลาที่โอน");
+                return;
+            }
+            
+            if (!depositSlip) {
+                alert("กรุณาอัปโหลดสลิปการโอน");
+                return;
+            }
+            
+            // สร้างธุรกรรมการฝากเงิน
+            const deposit = {
+                id: Date.now().toString(),
+                username: currentUser.username,
+                amount: amount,
+                date: new Date().toISOString(),
+                status: 'pending',
+                type: 'deposit'
+            };
+            
+            transactions.deposits.push(deposit);
+            localStorage.setItem('transactions', JSON.stringify(transactions));
+            
+            alert("ส่งคำขอฝากเงิน " + amount + " บาท เรียบร้อยแล้ว รอการอนุมัติจากแอดมิน");
+            closePopup('depositPopup');
+            
+            // รีเซ็ตฟอร์ม
+            document.getElementById("depositAmount").value = "";
+            document.getElementById("depositTime").value = "";
+            document.getElementById("depositSlip").value = "";
+        }
+
+        // ส่งคำขอถอนเงิน
+        function submitWithdrawal() {
+            const amount = document.getElementById("withdrawAmount").value;
+            const bank = document.getElementById("withdrawBank").value;
+            
+            if (!amount || amount <= 0) {
+                alert("กรุณาระบุจำนวนเงิน");
+                return;
+            }
+            
+            if (amount < 100) {
+                alert("จำนวนเงินต้องไม่ต่ำกว่า 100 บาท");
+                return;
+            }
+            
+            if (!bank) {
+                alert("กรุณาเลือกบัญชีธนาคาร");
+                return;
+            }
+            
+            // ดึงข้อมูลผู้ใช้ล่าสุดจาก users array
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+            const userData = users.find(user => user.username === currentUser.username);
+            
+            if (!userData) {
+                alert("ไม่พบข้อมูลผู้ใช้");
+                return;
+            }
+            
+            if (parseFloat(amount) > parseFloat(userData.balance || 0)) {
+                alert("ยอดเงินในบัญชีไม่เพียงพอ");
+                return;
+            }
+            
+            // สร้างธุรกรรมการถอนเงิน
+            const withdrawal = {
+                id: Date.now().toString(),
+                username: currentUser.username,
+                amount: amount,
+                date: new Date().toISOString(),
+                status: 'pending',
+                type: 'withdrawal'
+            };
+            
+            transactions.withdrawals.push(withdrawal);
+            localStorage.setItem('transactions', JSON.stringify(transactions));
+            
+            alert("ส่งคำขอถอนเงิน " + amount + " บาท เรียบร้อยแล้ว รอการอนุมัติจากแอดมิน");
+            closePopup('withdrawPopup');
+            
+            // รีเซ็ตฟอร์ม
+            document.getElementById("withdrawAmount").value = "";
+            document.getElementById("withdrawBank").value = "";
+        }
+
+        // รับโบนัส
+        function redeemBonus() {
+            const code = document.getElementById("bonusCode").value;
+            
+            if (!code) {
+                alert("กรุณากรอกรหัสโบนัส");
+                return;
+            }
+            
+            alert("ใช้รหัสโบนัส " + code + " เรียบร้อยแล้ว");
+            closePopup('bonusPopup');
+            
+            // รีเซ็ตฟอร์ม
+            document.getElementById("bonusCode").value = "";
+        }
+
+        // จัดการการกดปุ่มในแชท
+        function handleChatKeypress(event) {
+            if (event.key === "Enter") {
+                sendMessage();
+            }
+        }
+
+        // ออกจากระบบ
+        function logout() {
+            if (confirm("คุณแน่ใจว่าต้องการออกจากระบบ?")) {
+                // ลบ interval การตรวจสอบยอดเงิน
+                if (balanceCheckInterval) {
+                    clearInterval(balanceCheckInterval);
+                }
+                
+                localStorage.removeItem('currentUser');
+                window.location.href = 'login.html';
+            }
+        }
+    </script>
+</body>
+</html>

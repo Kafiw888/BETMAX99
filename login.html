@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เข้าสู่ระบบ - Kafiw888bet</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --gold: #FFD700;
+            --dark: #121212;
+            --light-dark: #1E1E1E;
+            --red: #FF3860;
+            --green: #23D160;
+            --blue: #3273DC;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background: url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1064&q=80') no-repeat center center fixed;
+            background-size: cover;
+            color: white;
+            min-height: 100vh;
+            position: relative;
+        }
+        
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.85);
+            z-index: -1;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        
+        /* หน้าล็อกอิน */
+        .login-container {
+            background: linear-gradient(135deg, rgba(30, 30, 30, 0.9) 0%, rgba(18, 18, 18, 0.95) 100%);
+            border: 1px solid var(--gold);
+            border-radius: 15px;
+            padding: 40px;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5),
+                        0 0 15px rgba(255, 215, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .login-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                to bottom right,
+                transparent 45%,
+                rgba(255, 215, 0, 0.1) 50%,
+                transparent 55%
+            );
+            transform: rotate(30deg);
+            animation: shine 3s infinite;
+        }
+        
+        @keyframes shine {
+            0% { transform: rotate(30deg) translate(-30%, -30%); }
+            100% { transform: rotate(30deg) translate(30%, 30%); }
+        }
+        
+        .login-title {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.2rem;
+            color: var(--gold);
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+            position: relative;
+        }
+        
+        .login-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 3px;
+            background: var(--gold);
+            margin: 10px auto;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--gold);
+            font-size: 0.9rem;
+        }
+        
+        .input-group input {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(30, 30, 30, 0.8);
+            border: 1px solid #444;
+            border-radius: 8px;
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .input-group input:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+            outline: none;
+        }
+        
+        .login-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, var(--gold) 0%, #FFA500 100%);
+            border: none;
+            border-radius: 8px;
+            color: var(--dark);
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+        }
+        
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 20px rgba(255, 215, 0, 0.4);
+        }
+        
+        .login-btn:active {
+            transform: translateY(0);
+        }
+        
+        .login-error {
+            color: var(--red);
+            text-align: center;
+            margin-top: 15px;
+            font-size: 0.9rem;
+            min-height: 20px;
+        }
+        
+        .register-link {
+            text-align: center;
+            margin-top: 20px;
+            color: #fff;
+        }
+        
+        .register-link a {
+            color: var(--gold);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .register-link a:hover {
+            text-decoration: underline;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: rgba(30, 30, 30, 0.5);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold);
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #FFA500;
+        }
+        
+        /* เอฟเฟกต์พิเศษ */
+        .glow-text {
+            text-shadow: 0 0 10px currentColor;
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(255, 215, 0, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0); }
+        }
+
+        /* การแจ้งเตือน */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            border-radius: 8px;
+            background: var(--light-dark);
+            border-left: 4px solid var(--gold);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transform: translateX(150%);
+            transition: transform 0.3s;
+            z-index: 1000;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        .notification.success {
+            border-left-color: var(--green);
+        }
+        
+        .notification.error {
+            border-left-color: var(--red);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="login-container">
+            <h1 class="login-title"><i class="fas fa-crown"></i> Kafiw888bet</h1>
+            <form id="loginForm">
+                <div class="input-group">
+                    <label for="username"><i class="fas fa-user"></i> ชื่อผู้ใช้</label>
+                    <input type="text" id="username" placeholder="กรอกชื่อผู้ใช้ของคุณ" required>
+                </div>
+                <div class="input-group">
+                    <label for="password"><i class="fas fa-lock"></i> รหัสผ่าน</label>
+                    <input type="password" id="password" placeholder="กรอกรหัสผ่านของคุณ" required>
+                </div>
+                <button type="submit" class="login-btn"><i class="fas fa-sign-in-alt"></i> เข้าสู่ระบบ</button>
+                <p id="loginError" class="login-error"></p>
+            </form>
+            <div class="register-link">
+                <p>ยังไม่มีบัญชี? <a href="register.html" id="registerLink">สมัครสมาชิก</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ฟังก์ชันแสดงการแจ้งเตือน
+        function showNotification(message, type) {
+            // ลบการแจ้งเตือนเก่าหากมี
+            const oldNotification = document.querySelector('.notification');
+            if (oldNotification) {
+                oldNotification.remove();
+            }
+            
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i>
+                ${message}
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.classList.add('show');
+            }, 10);
+            
+            if (type === 'success') {
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                    setTimeout(() => {
+                        notification.remove();
+                    }, 300);
+                }, 2500);
+            }
+        }
+
+        // ฟังก์ชันสำหรับลิงก์สมัครสมาชิก
+        function handleRegister() {
+            window.location.href = "register.html";
+        }
+
+        // ฟังก์ชันสำหรับการเข้าสู่ระบบ
+        function handleLogin(e) {
+            e.preventDefault();
+            const username = document.getElementById("username").value;
+            const password = document.getElementById("password").value;
+            const errorElement = document.getElementById("loginError");
+
+            // ตรวจสอบว่ากรอกข้อมูลครบหรือไม่
+            if (!username || !password) {
+                showNotification("กรุณากรอกชื่อผู้ใช้และรหัสผ่าน", "error");
+                errorElement.textContent = "กรุณากรอกชื่อผู้ใช้และรหัสผ่าน";
+                return;
+            }
+
+            // ตรวจสอบข้อมูลล็อกอิน
+            const userData = JSON.parse(localStorage.getItem(username));
+            if (userData && userData.password === password) {
+                // แสดงการแจ้งเตือนสำเร็จ
+                showNotification("เข้าสู่ระบบสำเร็จ!", "success");
+                errorElement.textContent = "";
+                
+                // บันทึกผู้ใช้ปัจจุบัน
+                localStorage.setItem("currentUser", JSON.stringify(userData));
+                
+                // เปลี่ยนหน้าไปยัง Panan.html หลังจากแสดงการแจ้งเตือน
+                setTimeout(() => {
+                    window.location.href = "panan.html";
+                }, 1500);
+            } else {
+                // แสดงข้อผิดพลาด
+                showNotification("ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง", "error");
+                errorElement.textContent = "ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง";
+                document.querySelector('.login-container').classList.add('pulse');
+                setTimeout(() => {
+                    document.querySelector('.login-container').classList.remove('pulse');
+                }, 1000);
+            }
+        }
+
+        // การตั้งค่า event listeners เมื่อโหลดหน้าเว็บ
+        document.addEventListener('DOMContentLoaded', function() {
+            // ตั้งค่า event listener สำหรับฟอร์ม
+            document.getElementById("loginForm").addEventListener("submit", handleLogin);
+            
+            // ตั้งค่า event listener สำหรับลิงก์สมัครสมาชิก
+            document.getElementById("registerLink").addEventListener("click", function(e) {
+                e.preventDefault();
+                handleRegister();
+            });
+
+            // ตั้งค่า event listener สำหรับการกด Enter
+            document.getElementById("password").addEventListener("keypress", function(e) {
+                if (e.key === "Enter") {
+                    handleLogin(e);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>สมัครสมาชิก - Kafiw888bet</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --gold: #FFD700;
+            --dark: #121212;
+            --light-dark: #1E1E1E;
+            --red: #FF3860;
+            --green: #23D160;
+            --blue: #3273DC;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background: url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1064&q=80') no-repeat center center fixed;
+            background-size: cover;
+            color: white;
+            min-height: 100vh;
+            position: relative;
+        }
+        
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.85);
+            z-index: -1;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        
+        /* หน้าสมัครสมาชิก */
+        .register-container {
+            background: linear-gradient(135deg, rgba(30, 30, 30, 0.9) 0%, rgba(18, 18, 18, 0.95) 100%);
+            border: 1px solid var(--gold);
+            border-radius: 15px;
+            padding: 40px;
+            width: 100%;
+            max-width: 600px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5),
+                        0 0 15px rgba(255, 215, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .register-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                to bottom right,
+                transparent 45%,
+                rgba(255, 215, 0, 0.1) 50%,
+                transparent 55%
+            );
+            transform: rotate(30deg);
+            animation: shine 3s infinite;
+        }
+        
+        @keyframes shine {
+            0% { transform: rotate(30deg) translate(-30%, -30%); }
+            100% { transform: rotate(30deg) translate(30%, 30%); }
+        }
+        
+        .register-title {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.2rem;
+            color: var(--gold);
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+            position: relative;
+        }
+        
+        .register-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 3px;
+            background: var(--gold);
+            margin: 10px auto;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--gold);
+            font-size: 0.9rem;
+        }
+        
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(30, 30, 30, 0.8);
+            border: 1px solid #444;
+            border-radius: 8px;
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .input-group input:focus, .input-group select:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+            outline: none;
+        }
+        
+        .register-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, var(--gold) 0%, #FFA500 100%);
+            border: none;
+            border-radius: 8px;
+            color: var(--dark);
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+        }
+        
+        .register-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 20px rgba(255, 215, 0, 0.4);
+        }
+        
+        .register-btn:active {
+            transform: translateY(0);
+        }
+        
+        .register-error {
+            color: var(--red);
+            text-align: center;
+            margin-top: 15px;
+            font-size: 0.9rem;
+            min-height: 20px;
+        }
+        
+        .login-link {
+            text-align: center;
+            margin-top: 20px;
+            color: #fff;
+        }
+        
+        .login-link a {
+            color: var(--gold);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .login-link a:hover {
+            text-decoration: underline;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: rgba(30, 30, 30, 0.5);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold);
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #FFA500;
+        }
+        
+        /* เอฟเฟกต์พิเศษ */
+        .glow-text {
+            text-shadow: 0 0 10px currentColor;
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(255, 215, 0, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0); }
+        }
+
+        /* การแจ้งเตือน */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            border-radius: 8px;
+            background: var(--light-dark);
+            border-left: 4px solid var(--gold);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transform: translateX(150%);
+            transition: transform 0.3s;
+            z-index: 1000;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        .notification.success {
+            border-left-color: var(--green);
+        }
+        
+        .notification.error {
+            border-left-color: var(--red);
+        }
+        
+        /* Password Strength */
+        .password-strength {
+            height: 5px;
+            margin-top: 5px;
+            border-radius: 3px;
+            background-color: #444;
+        }
+        
+        .password-strength-fill {
+            height: 100%;
+            border-radius: 3px;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        
+        .password-weak .password-strength-fill {
+            background-color: var(--red);
+            width: 33%;
+        }
+        
+        .password-medium .password-strength-fill {
+            background-color: #ffa64d;
+            width: 66%;
+        }
+        
+        .password-strong .password-strength-fill {
+            background-color: var(--green);
+            width: 100%;
+        }
+        
+        /* Terms */
+        .terms {
+            display: flex;
+            align-items: center;
+            margin: 15px 0;
+        }
+        
+        .terms input {
+            width: auto;
+            margin-right: 10px;
+        }
+        
+        /* Captcha */
+        .captcha-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 15px 0;
+            background: rgba(30, 30, 30, 0.8);
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #444;
+        }
+        
+        .captcha-text {
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--gold);
+            padding: 5px 10px;
+            border-radius: 5px;
+            letter-spacing: 3px;
+            background: rgba(0, 0, 0, 0.5);
+            min-width: 100px;
+            text-align: center;
+        }
+        
+        .captcha-input {
+            width: 60%;
+            padding: 10px;
+            background: rgba(30, 30, 30, 0.8);
+            border: 1px solid #444;
+            border-radius: 5px;
+            color: white;
+        }
+        
+        .refresh-captcha {
+            background: var(--gold);
+            border: none;
+            border-radius: 5px;
+            padding: 8px;
+            cursor: pointer;
+            color: var(--dark);
+            margin-left: 10px;
+        }
+        
+        /* Bank Options */
+        .bank-options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .bank-option {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 10px;
+            border: 1px solid #444;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .bank-option:hover {
+            border-color: var(--gold);
+            transform: translateY(-2px);
+        }
+        
+        .bank-option.selected {
+            border-color: var(--gold);
+            background-color: rgba(255, 215, 0, 0.1);
+        }
+        
+        .bank-logo {
+            width: 40px;
+            height: 40px;
+            object-fit: contain;
+            margin-bottom: 5px;
+        }
+        
+        .bank-name {
+            font-size: 0.8rem;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="register-container">
+            <h1 class="register-title"><i class="fas fa-crown"></i> สมัครสมาชิก</h1>
+            
+            <form id="registerForm">
+                <div class="input-group">
+                    <label for="username"><i class="fas fa-user"></i> ชื่อผู้ใช้</label>
+                    <input type="text" id="username" placeholder="ตั้งชื่อผู้ใช้" required>
+                    <div class="register-error" id="usernameError"></div>
+                </div>
+                
+                <div class="input-group">
+                    <label for="password"><i class="fas fa-lock"></i> รหัสผ่าน</label>
+                    <input type="password" id="password" placeholder="ตั้งรหัสผ่าน" required>
+                    <div class="password-strength">
+                        <div class="password-strength-fill"></div>
+                    </div>
+                    <div class="register-error" id="passwordError"></div>
+                </div>
+                
+                <div class="input-group">
+                    <label for="confirmPassword"><i class="fas fa-lock"></i> ยืนยันรหัสผ่าน</label>
+                    <input type="password" id="confirmPassword" placeholder="ยืนยันรหัสผ่าน" required>
+                    <div class="register-error" id="confirmPasswordError"></div>
+                </div>
+                
+                <div class="input-group">
+                    <label for="fullName"><i class="fas fa-user"></i> ชื่อ-สกุล</label>
+                    <input type="text" id="fullName" placeholder="ชื่อ-สกุลจริง" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="phone"><i class="fas fa-phone"></i> เบอร์โทร</label>
+                    <input type="tel" id="phone" placeholder="เบอร์โทรศัพท์" required>
+                    <div class="register-error" id="phoneError"></div>
+                </div>
+                
+                <div class="input-group">
+                    <label for="bank"><i class="fas fa-university"></i> เลือกธนาคาร</label>
+                    <select id="bank" required>
+                        <option value="" disabled selected>เลือกธนาคาร</option>
+                        <option value="KBANK">กสิกรไทย (KBANK)</option>
+                        <option value="SCB">ไทยพาณิชย์ (SCB)</option>
+                        <option value="BBL">กรุงเทพ (BBL)</option>
+                        <option value="BAY">กรุงศรี (BAY)</option>
+                        <option value="KTB">กรุงไทย (KTB)</option>
+                        <option value="TTB">ทีเอ็มบี (TTB)</option>
+                        <option value="CIMB">ซีไอเอ็มบี (CIMB)</option>
+                        <option value="GSB">ออมสิน (GSB)</option>
+                        <option value="BAAC">ธ.ก.ส. (BAAC)</option>
+                        <option value="KKP">เกียรตินาคิน (KKP)</option>
+                        <option value="TCRB">ไทยเครดิต (TCRB)</option>
+                        <option value="UOB">ยูโอบี (UOB)</option>
+                        <option value="LHB">แลนด์ แอนด์ เฮาส์ (LHB)</option>
+                        <option value="ICBC">ไอซีบีซี (ICBC)</option>
+                    </select>
+                </div>
+                
+                <div class="input-group">
+                    <label for="bankAccount"><i class="fas fa-credit-card"></i> เลขที่บัญชี</label>
+                    <input type="text" id="bankAccount" placeholder="เลขที่บัญชีธนาคาร" required>
+                    <div class="register-error" id="bankAccountError"></div>
+                </div>
+                
+                <div class="input-group">
+                    <label>รหัสยืนยัน</label>
+                    <div class="captcha-container">
+                        <span class="captcha-text" id="captchaText">1234</span>
+                        <input type="text" class="captcha-input" id="captchaInput" placeholder="กรอกตัวเลขด้านบน" required>
+                        <button type="button" class="refresh-captcha" onclick="generateCaptcha()">
+                            <i class="fas fa-sync-alt"></i>
+                        </button>
+                    </div>
+                    <div class="register-error" id="captchaError"></div>
+                </div>
+                
+                <div class="terms">
+                    <input type="checkbox" id="agreeTerms" required>
+                    <label for="agreeTerms">ฉันยอมรับข้อกำหนดและเงื่อนไข</label>
+                </div>
+                
+                <button type="submit" class="register-btn" id="submitBtn"><i class="fas fa-user-plus"></i> สมัครสมาชิก</button>
+                <div class="register-error" id="formError"></div>
+            </form>
+            
+            <div class="login-link">
+                <p>มีบัญชีอยู่แล้ว? <a href="login.html">เข้าสู่ระบบ</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ฟังก์ชันแสดงการแจ้งเตือน
+        function showNotification(message, type) {
+            // ลบการแจ้งเตือนเก่าหากมี
+            const oldNotification = document.querySelector('.notification');
+            if (oldNotification) {
+                oldNotification.remove();
+            }
+            
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i>
+                ${message}
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.classList.add('show');
+            }, 10);
+            
+            if (type === 'success') {
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                    setTimeout(() => {
+                        notification.remove();
+                    }, 300);
+                }, 2500);
+            }
+        }
+
+        // ฟังก์ชันสุ่มแคปช่า
+        function generateCaptcha() {
+            const captcha = Math.floor(1000 + Math.random() * 9000);
+            document.getElementById("captchaText").innerText = captcha;
+        }
+        
+        // ฟังก์ชันตรวจสอบความแข็งแกร่งของรหัสผ่าน
+        function checkPasswordStrength(password) {
+            let strength = 0;
+            
+            // ถ้ามีความยาวมากกว่า 7 ตัวอักษร
+            if (password.length > 7) strength++;
+            
+            // ถ้ามีตัวอักษรพิมพ์เล็กและพิมพ์ใหญ่
+            if (password.match(/([a-z].*[A-Z])|([A-Z].*[a-z])/)) strength++;
+            
+            // ถ้ามีตัวเลข
+            if (password.match(/([0-9])/)) strength++;
+            
+            // ถ้ามีอักขระพิเศษ
+            if (password.match(/([!,@,#,$,%,^,&,*,?,_,~])/)) strength++;
+            
+            return strength;
+        }
+
+        // อัพเดทการแสดงความแข็งแกร่งของรหัสผ่าน
+        document.getElementById('password').addEventListener('input', function() {
+            const password = this.value;
+            const strength = checkPasswordStrength(password);
+            const strengthBar = document.querySelector('.password-strength');
+            
+            strengthBar.classList.remove('password-weak', 'password-medium', 'password-strong');
+            
+            if (password.length === 0) {
+                return;
+            } else if (strength < 2) {
+                strengthBar.classList.add('password-weak');
+                document.getElementById('passwordError').textContent = 'รหัสผ่านอ่อนเกินไป';
+                document.getElementById('passwordError').style.display = 'block';
+            } else if (strength < 4) {
+                strengthBar.classList.add('password-medium');
+                document.getElementById('passwordError').style.display = 'none';
+            } else {
+                strengthBar.classList.add('password-strong');
+                document.getElementById('passwordError').style.display = 'none';
+            }
+        });
+
+        // ตรวจสอบการยืนยันรหัสผ่าน
+        document.getElementById('confirmPassword').addEventListener('input', function() {
+            const password = document.getElementById('password').value;
+            const confirmPassword = this.value;
+            
+            if (password !== confirmPassword) {
+                document.getElementById('confirmPasswordError').textContent = 'รหัสผ่านไม่ตรงกัน';
+                document.getElementById('confirmPasswordError').style.display = 'block';
+            } else {
+                document.getElementById('confirmPasswordError').style.display = 'none';
+            }
+        });
+
+        // ตรวจสอบชื่อผู้ใช้ซ้ำ
+        document.getElementById('username').addEventListener('blur', function() {
+            const username = this.value;
+            
+            if (username.length < 4) {
+                document.getElementById('usernameError').textContent = 'ชื่อผู้ใช้ต้องมีความยาวอย่างน้อย 4 ตัวอักษร';
+                document.getElementById('usernameError').style.display = 'block';
+                return;
+            }
+            
+            if (localStorage.getItem(username)) {
+                document.getElementById('usernameError').textContent = 'ชื่อผู้ใช้นี้มีอยู่แล้ว';
+                document.getElementById('usernameError').style.display = 'block';
+            } else {
+                document.getElementById('usernameError').style.display = 'none';
+            }
+        });
+
+        // ตรวจสอบเบอร์โทร
+        document.getElementById('phone').addEventListener('blur', function() {
+            const phone = this.value;
+            const phonePattern = /^[0-9]{10}$/;
+            
+            if (!phonePattern.test(phone)) {
+                document.getElementById('phoneError').textContent = 'เบอร์โทรต้องเป็นตัวเลข 10 หลัก';
+                document.getElementById('phoneError').style.display = 'block';
+            } else {
+                document.getElementById('phoneError').style.display = 'none';
+            }
+        });
+
+        // ตรวจสอบเลขบัญชีธนาคาร
+        document.getElementById('bankAccount').addEventListener('blur', function() {
+            const bankAccount = this.value;
+            
+            if (bankAccount.length < 10 || isNaN(bankAccount)) {
+                document.getElementById('bankAccountError').textContent = 'เลขที่บัญชีต้องเป็นตัวเลขอย่างน้อย 10 หลัก';
+                document.getElementById('bankAccountError').style.display = 'block';
+            } else {
+                document.getElementById('bankAccountError').style.display = 'none';
+            }
+        });
+
+        // หน้าสมัครสมาชิก
+        document.getElementById("registerForm").addEventListener("submit", async function (e) {
+            e.preventDefault();
+            
+            // ตรวจสอบแคปช่า
+            const captchaInput = document.getElementById("captchaInput").value;
+            const captchaText = document.getElementById("captchaText").innerText;
+            
+            if (captchaInput !== captchaText) {
+                document.getElementById('captchaError').textContent = 'รหัสความปลอดภัยไม่ถูกต้อง';
+                document.getElementById('captchaError').style.display = 'block';
+                generateCaptcha();
+                return;
+            } else {
+                document.getElementById('captchaError').style.display = 'none';
+            }
+            
+            // ตรวจสอบข้อผิดพลาดทั้งหมด
+            const username = document.getElementById("username").value;
+            const password = document.getElementById("password").value;
+            const confirmPassword = document.getElementById("confirmPassword").value;
+            const fullName = document.getElementById("fullName").value;
+            const phone = document.getElementById("phone").value;
+            const bank = document.getElementById("bank").value;
+            const bankAccount = document.getElementById("bankAccount").value;
+            
+            // ตรวจสอบว่ามีข้อผิดพลาดใดๆ หรือไม่
+            const errors = document.querySelectorAll('.register-error');
+            let hasError = false;
+            
+            errors.forEach(error => {
+                if (error.style.display === 'block') {
+                    hasError = true;
+                }
+            });
+            
+            if (hasError) {
+                showNotification("กรุณาตรวจสอบข้อมูลให้ถูกต้อง", "error");
+                return;
+            }
+            
+            // ตรวจสอบว่ายอมรับข้อกำหนดหรือไม่
+            if (!document.getElementById("agreeTerms").checked) {
+                showNotification("กรุณายอมรับข้อกำหนดและเงื่อนไข", "error");
+                return;
+            }
+            
+            // ตรวจสอบว่าชื่อผู้ใช้ซ้ำหรือไม่
+            if (localStorage.getItem(username)) {
+                document.getElementById('usernameError').textContent = 'ชื่อผู้ใช้นี้มีอยู่แล้ว';
+                document.getElementById('usernameError').style.display = 'block';
+                return;
+            }
+            
+            // ตรวจสอบรหัสผ่านตรงกัน
+            if (password !== confirmPassword) {
+                document.getElementById('confirmPasswordError').textContent = 'รหัสผ่านไม่ตรงกัน';
+                document.getElementById('confirmPasswordError').style.display = 'block';
+                return;
+            }
+            
+            // สร้างผู้ใช้ใหม่
+            const userData = {
+                username: username,
+                password: password,
+                fullName: fullName,
+                phone: phone,
+                bank: bank,
+                bankAccount: bankAccount,
+                balance: 0,
+                joinDate: new Date().toLocaleDateString('th-TH')
+            };
+            
+            // บันทึกข้อมูลผู้ใช้
+            localStorage.setItem(username, JSON.stringify(userData));
+            
+            // แสดงการแจ้งเตือนสำเร็จ
+            showNotification("สมัครสมาชิกสำเร็จ!", "success");
+            
+            // รีเซ็ตฟอร์ม
+            document.getElementById("registerForm").reset();
+            
+            // เปลี่ยนไปหน้าล็อกอินหลังจาก 2 วินาที
+            setTimeout(() => {
+                window.location.href = "login.html";
+            }, 2000);
+        });
+
+        // สร้างแคปช่าเมื่อโหลดหน้า
+        document.addEventListener('DOMContentLoaded', function() {
+            generateCaptcha();
+        });
+    </script>
+</body>
+</html>
